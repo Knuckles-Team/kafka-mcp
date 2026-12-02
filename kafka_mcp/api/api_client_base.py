@@ -36,12 +36,9 @@ class ApiClientBase:
         self.password = password
         self.last_etag: str | None = None
 
-        default_headers: dict[str, str] = {}
-        if token:
-            default_headers["Authorization"] = f"Bearer {token}"
-        elif username and password:
-            basic = b64encode(f"{username}:{password}".encode()).decode()
-            default_headers["Authorization"] = f"Basic {basic}"
+        # Store credentials securely; build headers per-request to avoid logging.
+        self._token = token
+        self._basic_creds = (username, password) if (username and password) else None
 
         resolved = resolve_tls_profile(
             "kafka-rest",
@@ -51,8 +48,8 @@ class ApiClientBase:
 
         self._client = httpx.Client(
             base_url=self.base_url,
-            headers=default_headers,
             transport=transport,
+            timeout=30,
             **resolved.httpx_kwargs(),
         )
 
@@ -81,6 +78,14 @@ class ApiClientBase:
         if accept:
             req_headers["Accept"] = accept
 
+        # Build Authorization header from stored credentials (not logged).
+        if self._token:
+            req_headers["Authorization"] = f"Bearer {self._token}"
+        elif self._basic_creds:
+            user, pwd = self._basic_creds
+            basic = b64encode(f"{user}:{pwd}".encode()).decode()
+            req_headers["Authorization"] = f"Basic {basic}"
+
         content: bytes | None = None
         if json is not None:
             content = _json.dumps(json).encode()
@@ -102,8 +107,11 @@ class ApiClientBase:
 
         status_code = response.status_code
         if status_code >= 400:
-            text = response.text
-            raise Exception(f"API error: {status_code} - {text}")
+            # Sanitize URL before logging to avoid exposing secrets
+            from urllib.parse import urlparse
+
+            _safe_url = urlparse(url)
+            raise Exception(f"API error: {status_code} on {_safe_url.geturl()}")
 
         if status_code == 204 or not response.text.strip():
             return {"status": "success"}
