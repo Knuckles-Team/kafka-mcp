@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.9] - 2026-12-03
+
+### Changed
+- Require scion-sdk 0.14.1. The server starts under the SDK's served-security profile and its owner-approval check.
+
 ## [Unreleased]
 ### Surface backfill (scion-sdk 0.9.0)
 - Removed the action-routed `kafka_topics`, `kafka_partitions`, `kafka_records`, `kafka_groups`, `kafka_cluster`, `kafka_connect` and `kafka_native` tools: the REST Proxy operations are served once, as the typed `kafka_*` tools derived from the API client. Connect and native tools are now one typed tool per operation (`kafka_connect_*`, `kafka_native_*`); the native create/delete/list tools were previously lost to a name collision with the REST tools.

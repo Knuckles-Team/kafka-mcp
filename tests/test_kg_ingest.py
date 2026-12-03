@@ -22,9 +22,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, IngestError, KnowledgeIngest
 
 from kafka_mcp.kg_ingest import (
+    CONTRACT,
     ingest_brokers,
     ingest_cdc_connectors,
     ingest_consumer_groups,
@@ -39,6 +40,9 @@ _CONNECTOR = "kafka-mcp"
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(
@@ -67,7 +71,7 @@ def _records_by_id(request: Any) -> dict[str, Any]:
 
 
 def _mapping_reference(connector: str, node_type: str) -> str:
-    return f"connector:{connector}#mappings/{node_type}"
+    return f"contract:{connector}#{node_type}"
 
 
 def _relation_reference(
