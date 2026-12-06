@@ -12,8 +12,8 @@ from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
-    ContractSource,
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
     IngestError,
