@@ -4,7 +4,7 @@ Owner: kafka-mcp. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECT
 
 ## Purpose and user stories
 
-The `kafka-mcp` server serves its packaged skills, prompts and ontology to any client, with no wiring of its own.
+The `kafka-mcp` server serves its packaged skills, prompts and ontology to any client, with no wiring of its own. Its Kafka endpoints follow one placement rule: a non-loopback endpoint requires configured credentials, and a loopback endpoint stays anonymously available for local development.
 
 ## Why a new spec
 
@@ -24,6 +24,14 @@ The `kafka-mcp` server serves its packaged skills, prompts and ontology to any c
 
 1. **Given** the connector is configured, **When** the behaviour of row `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001` (default content) is exercised, **Then** `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Test: `tests/test_default_content_surfaces.py::test_default_content_surfaces`.
 
+### User Story 2 - Auth-or-loopback for Kafka endpoints (Priority: P1)
+
+The fleet operator relies on this behaviour of `kafka-mcp`: a non-loopback Kafka endpoint is served only with configured credentials, and a loopback endpoint stays anonymously available for local development. It is proven independently of the other stories.
+
+**Acceptance Scenarios**:
+
+1. **Given** the connector is configured, **When** the behaviour of row `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002` (auth-or-loopback for Kafka endpoints) is exercised, **Then** a non-loopback endpoint refuses with `KAFKA_AUTH_REQUIRED` until credentials are configured; a loopback endpoint builds anonymously. Test: `tests/test_auth_or_loopback.py::test_non_loopback_requires_credentials_and_loopback_stays_anonymous`.
+
 ### Edge Cases
 
 - If `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001` is not met, its proving test fails: default content.
@@ -31,10 +39,12 @@ The `kafka-mcp` server serves its packaged skills, prompts and ontology to any c
 ## Requirements
 
 - **FR-001**: Default content. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001`.
+- **FR-002**: Auth-or-loopback for Kafka endpoints. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001`.
+- **SC-002**: A non-loopback endpoint refuses with `KAFKA_AUTH_REQUIRED` until credentials are configured; a loopback endpoint builds anonymously. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002`.
 
 ## Assumptions
 
@@ -46,3 +56,4 @@ The `kafka-mcp` server serves its packaged skills, prompts and ontology to any c
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
+| FR-002 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002` | [requirements.md](requirements.md) auth-or-loopback row | T-002 | [test-spec.md](test-spec.md) |
