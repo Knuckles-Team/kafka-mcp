@@ -6,3 +6,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 
 - [x] T001 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001 Default content.
 - [ ] T002 [US2] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002 Auth-or-loopback for Kafka endpoints.
+- [x] T003 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R003 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
