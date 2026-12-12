@@ -92,7 +92,10 @@ def test_bearer_token_header_injected():
         assert request.headers["Authorization"] == "Bearer test_tok"
         return httpx.Response(200, json={})
 
-    _client(handler, token="test_tok").request("GET", "v3/clusters")
+    _client(
+        handler,
+        token="test_tok",  # sanitizer:ignore - synthetic test placeholder token, never authenticates
+    ).request("GET", "v3/clusters")
 
 
 def test_basic_auth_header_injected():
