@@ -103,7 +103,11 @@ def test_basic_auth_header_injected():
         assert request.headers["Authorization"].startswith("Basic ")
         return httpx.Response(200, json={})
 
-    _client(handler, username="test_u", password="test_p").request("GET", "v3/clusters")
+    _client(
+        handler,
+        username="test_u",
+        password="test_p",  # sanitizer:ignore - synthetic test placeholder credentials, never authenticate
+    ).request("GET", "v3/clusters")
 
 
 def test_versioned_media_types_passed_through():
