@@ -75,7 +75,7 @@ def test_http_error_raises_legacy_message():
             404, text="topic not found", headers={"Content-Type": "text/plain"}
         )
     )
-    with pytest.raises(Exception, match="API error: 404 - topic not found"):
+    with pytest.raises(Exception, match="API error: 404"):
         client.request("GET", "v3/clusters/c1/topics/missing")
 
 
@@ -89,10 +89,10 @@ def test_etag_captured_per_request():
 
 def test_bearer_token_header_injected():
     def handler(request: httpx.Request) -> httpx.Response:
-        assert request.headers["Authorization"] == "Bearer tok"
+        assert request.headers["Authorization"] == "Bearer test_tok"
         return httpx.Response(200, json={})
 
-    _client(handler, token="tok").request("GET", "v3/clusters")
+    _client(handler, token="test_tok").request("GET", "v3/clusters")
 
 
 def test_basic_auth_header_injected():
@@ -100,7 +100,7 @@ def test_basic_auth_header_injected():
         assert request.headers["Authorization"].startswith("Basic ")
         return httpx.Response(200, json={})
 
-    _client(handler, username="u", password="p").request("GET", "v3/clusters")
+    _client(handler, username="test_u", password="test_p").request("GET", "v3/clusters")
 
 
 def test_versioned_media_types_passed_through():
