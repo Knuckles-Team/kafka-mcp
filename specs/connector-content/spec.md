@@ -59,3 +59,28 @@ The fleet operator relies on this behaviour of `kafka-mcp`: a non-loopback Kafka
 |---|---|---|---|---|
 | FR-001 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002` | [requirements.md](requirements.md) auth-or-loopback row | T-002 | [test-spec.md](test-spec.md) |
+
+## Cross-connector use cases
+
+The kafka-mcp connector's served record classes join with the classes other fleet connectors serve through the identities below. Each competency question joins a class this connector serves with a declared core class the fleet's queries read.
+
+### CQ-1 Which served consumer records reference a partition through the assignedPartition link?
+
+- Join keys: the served consumer identity and the partition it references through assignedPartition.
+- OWL: :Consumer :assignedPartition core:Partition.
+- SHACL: every served consumer that follows assignedPartition resolves to a declared core:Partition.
+- UQL: SELECT ?d ?c WHERE { ?d a kafka:Consumer ; kafka:assignedPartition ?c . ?c a core:Partition }.
+
+### CQ-2 Which served kafka acl records reference a topic through the appliesToTopic link?
+
+- Join keys: the served kafka acl identity and the topic it references through appliesToTopic.
+- OWL: :KafkaAcl :appliesToTopic core:Topic.
+- SHACL: every served kafka acl that follows appliesToTopic resolves to a declared core:Topic.
+- UQL: SELECT ?d ?c WHERE { ?d a kafka:KafkaAcl ; kafka:appliesToTopic ?c . ?c a core:Topic }.
+
+### CQ-3 Which served cdc connector records reference a topic through the cdcTracksTopic link?
+
+- Join keys: the served cdc connector identity and the topic it references through cdcTracksTopic.
+- OWL: :CdcConnector :cdcTracksTopic core:Topic.
+- SHACL: every served cdc connector that follows cdcTracksTopic resolves to a declared core:Topic.
+- UQL: SELECT ?d ?c WHERE { ?d a kafka:CdcConnector ; kafka:cdcTracksTopic ?c . ?c a core:Topic }.
