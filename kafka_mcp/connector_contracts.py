@@ -1058,6 +1058,7 @@ EFFECTS = {
     "kafka_cdc_lag": "read",
     "kafka_cdc_slot_health": "read",
     "kafka_cdc_topic_map": "read",
+    "kafka_cluster_id": "read",
     "kafka_connect_create": "write",
     "kafka_connect_get": "read",
     "kafka_connect_list": "read",
