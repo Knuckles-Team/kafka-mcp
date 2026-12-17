@@ -54,6 +54,10 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 ## Production caller chain
 
 1. `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001`: the kafka-mcp console script (kafka_mcp.mcp_server:mcp_server, kafka_mcp/mcp_server.py:94) calls get_mcp_instance (mcp_server.py:36), whose scion_sdk.connector.build_server loads kafka_mcp:connector (kafka_mcp/__init__.py:90) and serves the packaged skills, ontology and prompts.
+2. `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `kafka_mcp/prompts/kafka-mcp-integration-engineer.json` served by the SDK from the package.
+3. `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `kafka_mcp/prompts/kafka-mcp-operator.json` served by the SDK from the package.
+4. `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `kafka_mcp/prompts/kafka-mcp-stream-engineer.json` served by the SDK from the package.
+5. `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `kafka_mcp/prompts/kafka-mcp-streaming-administrator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

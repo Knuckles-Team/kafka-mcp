@@ -42,11 +42,19 @@ The fleet operator relies on this behaviour of `kafka-mcp`: a non-loopback Kafka
 
 - **FR-001**: Default content. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Auth-or-loopback for Kafka endpoints. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Integration engineer agent: run Kafka Connect and CDC pipelines and keep them healthy. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R006`.
+- **FR-004**: Kafka operator agent. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-005**: Stream engineer agent: move records onto and off topics and verify delivery. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R008`.
+- **FR-006**: Streaming administrator agent: keep topics, configs, ACLs and consumer lag healthy. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R009`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001`.
 - **SC-002**: A non-loopback endpoint refuses with `KAFKA_AUTH_REQUIRED` until credentials are configured; a loopback endpoint builds anonymously. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `kafka-mcp-integration-engineer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R006`.
+- **SC-004**: The prompt `kafka-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-005**: The prompt `kafka-mcp-stream-engineer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R008`.
+- **SC-006**: The prompt `kafka-mcp-streaming-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R009`.
 
 ## Assumptions
 
@@ -59,6 +67,10 @@ The fleet operator relies on this behaviour of `kafka-mcp`: a non-loopback Kafka
 |---|---|---|---|---|
 | FR-001 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002` | [requirements.md](requirements.md) auth-or-loopback row | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
