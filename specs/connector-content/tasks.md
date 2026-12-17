@@ -21,3 +21,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T015 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R008 Stream engineer agent: move records onto and off topics and verify delivery.
 - [ ] T016 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R009 Streaming administrator agent: keep topics, configs, ACLs and consumer lag healthy.
 - [ ] T017 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R010 The connector declares what it provides to the core.
+- [ ] T018 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R011 Every hand-written tool states its effect: read, write or destructive.

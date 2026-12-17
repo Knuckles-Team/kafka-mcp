@@ -1051,3 +1051,28 @@ ROLES = (
         ),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "kafka_cdc_lag": "read",
+    "kafka_cdc_slot_health": "read",
+    "kafka_cdc_topic_map": "read",
+    "kafka_connect_create": "write",
+    "kafka_connect_get": "read",
+    "kafka_connect_list": "read",
+    "kafka_connect_offsets": "read",
+    "kafka_connect_pause": "destructive",
+    "kafka_connect_plugins": "read",
+    "kafka_connect_restart": "destructive",
+    "kafka_connect_resume": "destructive",
+    "kafka_connect_status": "read",
+    "kafka_connect_update": "destructive",
+    "kafka_ingest_catalog": "write",
+    "kafka_ingest_cdc_topology": "write",
+    "kafka_native_consume": "write",
+    "kafka_native_create_topic": "write",
+    "kafka_native_list_groups": "read",
+    "kafka_native_list_topics": "read",
+    "kafka_native_produce": "destructive",
+}
