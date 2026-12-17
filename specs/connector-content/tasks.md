@@ -6,7 +6,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 
 - [x] T001 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001 Default content.
 - [ ] T002 [US2] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002 Auth-or-loopback for Kafka endpoints.
-- [x] T003 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R003 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [x] T003 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R003 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [ ] T004 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R004.1 Regenerate the client and the served surface from the pinned upstream specs so the `ACL (v3)` group's 1 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_acl_v3_is_served` (planned).
 - [ ] T005 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R004.2 Regenerate the client and the served surface from the pinned upstream specs so the `Broker (v3)` group's 1 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_broker_v3_is_served` (planned).
 - [ ] T006 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R004.3 Regenerate the client and the served surface from the pinned upstream specs so the `Configs (v3)` group's 13 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_configs_v3_is_served` (planned).
