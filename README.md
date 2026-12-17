@@ -78,7 +78,7 @@ Auto-generated — do not edit between the markers below.
 | `kafka_records` | intent | Produce or consume records via the Confluent REST Proxy. |
 | `kafka_topics` | intent | Manage Kafka topics via the Confluent REST Proxy. |
 
-_13 intent tool(s) · 0 operation(s). Call an operation as `act(action='<operation>', params={...})` (`ask` for reads); `find(action='describe', params={'action': '<operation>'})` returns its arguments. An operation is enabled unless its `<DOMAIN>TOOL` toggle is set false. Auto-generated — do not edit._
+_13 intent tool(s) · 0 operation(s). Call an operation as `act(op='<operation>', params={...})` (`ask` for reads); `find(op='<operation>')` returns its arguments. An operation is enabled unless its `<DOMAIN>TOOL` toggle is set false. Auto-generated — do not edit._
 <!-- MCP-TOOLS-TABLE:END -->
 
 ---
