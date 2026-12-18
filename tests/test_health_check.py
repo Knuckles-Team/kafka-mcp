@@ -8,6 +8,8 @@ fully non-functional REST-proxy client for weeks. It now proves a real
 round-trip against the native (direct-to-broker) client.
 """
 
+import sys
+import types
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -35,8 +37,19 @@ def _capture_health_fn():
     return health_fn
 
 
+@pytest.fixture
+def native_extra_present(monkeypatch):
+    """The probe needs only the import to succeed; the client itself is mocked, so
+    the test does not depend on the optional native extra being installed."""
+    package = types.ModuleType("confluent_kafka")
+    admin = types.ModuleType("confluent_kafka.admin")
+    package.admin = admin
+    monkeypatch.setitem(sys.modules, "confluent_kafka", package)
+    monkeypatch.setitem(sys.modules, "confluent_kafka.admin", admin)
+
+
 @pytest.mark.asyncio
-async def test_health_check_backend_reachable():
+async def test_health_check_backend_reachable(native_extra_present):
     mock_native = MagicMock()
     mock_native.list_topics.return_value = {"topics": [{"name": "a", "partitions": 1}]}
     with patch("kafka_mcp.mcp_server.get_native_client", return_value=mock_native):
@@ -51,7 +64,7 @@ async def test_health_check_backend_reachable():
 
 
 @pytest.mark.asyncio
-async def test_health_check_backend_unreachable():
+async def test_health_check_backend_unreachable(native_extra_present):
     mock_native = MagicMock()
     mock_native.list_topics.side_effect = RuntimeError("no brokers available")
     with patch("kafka_mcp.mcp_server.get_native_client", return_value=mock_native):
