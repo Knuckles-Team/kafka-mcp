@@ -1,4 +1,7 @@
 # Kafka Mcp
+
+[![Pages](https://img.shields.io/badge/pages-knuckles--team.github.io/kafka--mcp-blue)](https://knuckles-team.github.io/kafka-mcp/) [![Canopy](https://img.shields.io/badge/canopy-kafka--mcp-green)](https://knuckles-team.github.io/architecture/#repo=kafka-mcp) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## API | MCP | Agent
 
 ![PyPI - Version](https://img.shields.io/pypi/v/kafka-mcp)
