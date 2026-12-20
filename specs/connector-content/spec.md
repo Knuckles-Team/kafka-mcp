@@ -84,3 +84,5 @@ The kafka-mcp connector's served record classes join with the classes other flee
 - OWL: :CdcConnector :cdcTracksTopic core:Topic.
 - SHACL: every served cdc connector that follows cdcTracksTopic resolves to a declared core:Topic.
 - UQL: SELECT ?d ?c WHERE { ?d a kafka:CdcConnector ; kafka:cdcTracksTopic ?c . ?c a core:Topic }.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-KAFKA-MCP-CONNECTOR-CONTENT-R007; it resolves against pipelines' main when its hosting PR merges).

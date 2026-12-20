@@ -1,0 +1,37 @@
+{
+  "topic": "kafka-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Apache Kafka API + MCP Server + A2A Agent for the Arbora ecosystem."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "kafka-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "An operation is enabled unless its <DOMAIN>TOOL toggle is set false."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "Meristem core dependency (medulla[full])."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "Call an operation as act(action='<operation>', params={...}) (ask for reads); find(action='describe', params={'action': '<operation>'}) returns its arguments."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "The active cluster id resolves lazily unless KAFKA_CLUSTER_ID pins it."
+    }
+  ]
+}
