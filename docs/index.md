@@ -1,17 +1,23 @@
-# kafka-mcp
+# Apache Kafka
 
-Apache Kafka **API + MCP Server + A2A Agent** for the Arbora ecosystem —
-topics, records, consumer groups, brokers, and ACLs over the Confluent REST Proxy,
-with an optional native (direct-to-broker) client.
+Reads Kafka topics, partitions, consumer groups, and lag, and creates topics, connectors, and access rules on the cluster.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `kafka-mcp`, maintained alongside every
-    release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/kafka-mcp)](https://pypi.org/project/kafka-mcp/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/kafka-mcp)](https://github.com/Knuckles-Team/kafka-mcp/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/kafka-mcp)
+- Which consumer groups are lagging behind?
+- How many partitions does the orders topic have?
+- Which connectors are paused right now?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="Apache Kafka tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install kafka-mcp
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `kafka_commit_offsets`, `kafka_connect_create`, `kafka_connect_delete`, `kafka_connect_pause`.
 
 ## Overview
 
@@ -60,8 +66,3 @@ kafka-mcp --transport streamable-http --host 0.0.0.0 --port 8000
 See **[Installation](installation.md)** and **[Deployment](deployment.md)** for the
 full matrix (PyPI extras, Docker image, all transports, the agent server, reverse
 proxy, DNS).
-
-## Spec delivery
-
-[Spec delivery dashboard](spec-delivery/). No owned specs are recorded yet.
-Missing requirement and code mappings remain unknown.
