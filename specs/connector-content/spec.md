@@ -60,6 +60,10 @@ The fleet operator relies on this behaviour of `kafka-mcp`: a non-loopback Kafka
 | FR-001 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-KAFKA-MCP-CONNECTOR-CONTENT-R002` | [requirements.md](requirements.md) auth-or-loopback row | T-002 | [test-spec.md](test-spec.md) |
 
+## Overlap check
+
+Considered: the other connectors that move messages or stream changes. Each one serves its own system. None of them serves the Kafka REST Proxy, the brokers or Kafka Connect, so this connector does.
+
 ## Cross-connector use cases
 
 The kafka-mcp connector's served record classes join with the classes other fleet connectors serve through the identities below. Each competency question joins a class this connector serves with a declared core class the fleet's queries read.
