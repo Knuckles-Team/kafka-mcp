@@ -127,7 +127,7 @@ class KafkaApi(ApiClientBase):
             f"v3/clusters/{self._cid(cluster_id)}/topics/{topic}",
         )
 
-    def list_topic_configs(
+    def _list_topic_configs(
         self, topic: str, cluster_id: str | None = None
     ) -> ConfigEntries:
         """List configuration entries for a topic."""
@@ -365,7 +365,7 @@ class KafkaApi(ApiClientBase):
             accept="application/json",
         )
 
-    def list_broker_configs(
+    def _list_broker_configs(
         self, broker_id: int, cluster_id: str | None = None
     ) -> ConfigEntries:
         """List configuration entries for a broker."""
