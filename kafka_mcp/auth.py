@@ -115,7 +115,7 @@ def get_connect_client() -> ConnectApi:
 
     Auth-or-loopback: a non-loopback ``KAFKA_CONNECT_URL`` refuses client
     construction with ``KAFKA_AUTH_REQUIRED`` unless ``KAFKA_CONNECT_TOKEN`` or
-    ``KAFKA_CONNECT_USERNAME``+``KAFKA_PASSWORD`` is configured. A loopback
+    ``KAFKA_CONNECT_USERNAME``+``KAFKA_CONNECT_PASSWORD`` is configured. A loopback
     Connect endpoint stays anonymously available and keeps its loud
     unauthenticated warning, because Kafka Connect's own REST API has no
     documented built-in auth as of this writing (CA-51 deployed it
@@ -133,7 +133,7 @@ def get_connect_client() -> ConnectApi:
     if not loopback and not has_credentials:
         raise AuthError(
             "KAFKA_AUTH_REQUIRED: a non-loopback Kafka Connect endpoint requires "
-            "KAFKA_CONNECT_TOKEN or KAFKA_CONNECT_USERNAME+KAFKA_PASSWORD."
+            "KAFKA_CONNECT_TOKEN or KAFKA_CONNECT_USERNAME+KAFKA_CONNECT_PASSWORD."
         )
     if loopback and not has_credentials:
         logger.warning(

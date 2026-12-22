@@ -10,14 +10,18 @@ from typing import Any
 
 from fastmcp import FastMCP
 from pydantic import Field
+from scion_sdk.mcp.destructive import destructive_operation
 
 from kafka_mcp.auth import get_client, get_native_client
+from kafka_mcp.mcp.effects import CHANGES, OWN_STATE, READ
+from kafka_mcp.models import ConfigEntries
 
 
 def register_kafka_tools(mcp: FastMCP) -> None:
     """Register the native-client tools and the topology ingest tool."""
 
-    @mcp.tool(tags={"native"})
+    @mcp.tool(tags={"native"}, annotations=CHANGES)
+    @destructive_operation
     async def kafka_native_produce(
         topic: str = Field(description="Topic to produce to."),
         value: str = Field(description="Message value."),
@@ -26,7 +30,8 @@ def register_kafka_tools(mcp: FastMCP) -> None:
         """Produce one message directly to a broker (native client; needs the native extra)."""
         return get_native_client().produce(topic, value, key=key)
 
-    @mcp.tool(tags={"native"})
+    @mcp.tool(tags={"native"}, annotations=CHANGES)
+    @destructive_operation
     async def kafka_native_consume(
         topic: str = Field(description="Topic to read from."),
         group: str = Field(description="Consumer group id."),
@@ -40,7 +45,8 @@ def register_kafka_tools(mcp: FastMCP) -> None:
             topic, group, max_messages=max_messages, timeout=timeout
         )
 
-    @mcp.tool(tags={"native"})
+    @mcp.tool(tags={"native"}, annotations=CHANGES)
+    @destructive_operation
     async def kafka_native_create_topic(
         topic: str = Field(description="Topic name to create."),
         partitions_count: int = Field(default=1, description="Partition count."),
@@ -53,28 +59,49 @@ def register_kafka_tools(mcp: FastMCP) -> None:
             replication_factor=replication_factor,
         )
 
-    @mcp.tool(tags={"native"}, annotations={"destructiveHint": True})
+    @mcp.tool(tags={"native"}, annotations=CHANGES)
+    @destructive_operation
     async def kafka_native_delete_topic(
         topic: str = Field(description="Topic name to delete."),
     ) -> Any:
         """Delete a topic directly on the brokers (native client). Destructive."""
         return get_native_client().delete_topics([topic])
 
-    @mcp.tool(tags={"native"})
+    @mcp.tool(tags={"native"}, annotations=READ)
     async def kafka_native_list_topics(
         timeout: float = Field(default=10.0, description="Seconds to wait."),
     ) -> Any:
         """List topics straight from the broker metadata (native client)."""
         return get_native_client().list_topics(timeout=timeout)
 
-    @mcp.tool(tags={"native"})
+    @mcp.tool(tags={"native"}, annotations=READ)
     async def kafka_native_list_groups(
         timeout: float = Field(default=10.0, description="Seconds to wait."),
     ) -> Any:
         """List consumer groups straight from the brokers (native client)."""
         return get_native_client().list_consumer_groups(timeout=timeout)
 
-    @mcp.tool(tags={"kg"})
+    @mcp.tool(tags={"topics"}, annotations=READ)
+    async def kafka_list_topic_configs(
+        topic: str = Field(description="Topic name."),
+        cluster_id: str | None = Field(
+            default=None, description="Cluster id; the active cluster when empty."
+        ),
+    ) -> ConfigEntries:
+        """List configuration entries for a topic."""
+        return get_client().list_topic_configs(topic, cluster_id)
+
+    @mcp.tool(tags={"brokers"}, annotations=READ)
+    async def kafka_list_broker_configs(
+        broker_id: int = Field(description="Broker id."),
+        cluster_id: str | None = Field(
+            default=None, description="Cluster id; the active cluster when empty."
+        ),
+    ) -> ConfigEntries:
+        """List configuration entries for a broker."""
+        return get_client().list_broker_configs(broker_id, cluster_id)
+
+    @mcp.tool(tags={"kg"}, annotations=OWN_STATE)
     async def kafka_ingest_catalog(
         params_json: str = Field(
             default="{}",

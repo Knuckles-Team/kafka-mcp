@@ -16,3 +16,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T010 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R004.7 Regenerate the client and the served surface from the pinned upstream specs so the `Replica (v3)` group's 2 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_replica_v3_is_served` (planned).
 - [ ] T011 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R004.8 Regenerate the client and the served surface from the pinned upstream specs so the `Topic (v3)` group's 1 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_topic_v3_is_served` (planned).
 - [ ] T012 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R005 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [x] T013 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R006 Declare the effect of every served tool, close the configuration reads and bind the tests.
+- [x] T014 [US1] CONN-KAFKA-MCP-CONNECTOR-CONTENT-R007 Take the secrets out of the connector configs, refuse the replacement text on a change and bind the tests.
