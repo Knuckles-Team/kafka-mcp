@@ -15,6 +15,7 @@ from fastmcp import FastMCP
 from pydantic import Field
 
 from kafka_mcp.auth import get_client, get_connect_client
+from kafka_mcp.mcp.effects import OWN_STATE, READ
 
 
 def _debezium_topic_map(config: dict[str, Any]) -> dict[str, Any]:
@@ -47,7 +48,7 @@ def _debezium_topic_map(config: dict[str, Any]) -> dict[str, Any]:
 def register_kafka_cdc_tools(mcp: FastMCP) -> None:
     """Register CDC topic-mapping, lag, slot-health, and KG-ingest tools."""
 
-    @mcp.tool(tags={"cdc"})
+    @mcp.tool(tags={"cdc"}, annotations=READ)
     async def kafka_cdc_topic_map(
         params_json: str = Field(
             description=(
@@ -90,7 +91,7 @@ def register_kafka_cdc_tools(mcp: FastMCP) -> None:
             ],
         }
 
-    @mcp.tool(tags={"cdc"})
+    @mcp.tool(tags={"cdc"}, annotations=READ)
     async def kafka_cdc_lag(
         params_json: str = Field(
             description=(
@@ -132,7 +133,7 @@ def register_kafka_cdc_tools(mcp: FastMCP) -> None:
                     lags = filtered
         return {"group": group, "lag_summary": summary, "lags": lags}
 
-    @mcp.tool(tags={"cdc"})
+    @mcp.tool(tags={"cdc"}, annotations=READ)
     async def kafka_cdc_slot_health(
         params_json: str = Field(
             description=('JSON of arguments: {"connector": "ca51pilot"} (required).')
@@ -175,7 +176,7 @@ def register_kafka_cdc_tools(mcp: FastMCP) -> None:
             },
         }
 
-    @mcp.tool(tags={"cdc", "kg", "kg_ingest"})
+    @mcp.tool(tags={"cdc", "kg", "kg_ingest"}, annotations=OWN_STATE)
     async def kafka_ingest_cdc_topology(
         params_json: str = Field(
             default="{}",

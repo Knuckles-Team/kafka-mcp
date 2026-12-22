@@ -31,3 +31,43 @@ class ProduceRecord(BaseModel):
         default="JSON",
         description="Value format: STRING, JSON, BINARY, AVRO, JSONSCHEMA, PROTOBUF.",
     )
+
+
+class ConfigEntry(BaseModel):
+    """One configuration entry of a topic or a broker."""
+
+    name: str = Field(description="Name of the setting.")
+    value: str | None = Field(
+        default=None,
+        description="Value of the setting; empty when Kafka marks it as sensitive.",
+    )
+    is_default: bool | None = Field(default=None, description="The default applies.")
+    is_read_only: bool | None = Field(default=None, description="It cannot be changed.")
+    is_sensitive: bool = Field(description="Kafka marks the value as sensitive.")
+    source: str | None = Field(default=None, description="Where the value is set.")
+
+
+class ConfigEntries(BaseModel):
+    """The configuration entries of a topic or a broker."""
+
+    data: list[ConfigEntry] = Field(description="The entries.")
+
+    @classmethod
+    def from_reply(cls, reply: Any) -> "ConfigEntries":
+        """Take the fixed fields; a value is kept only when it is not sensitive."""
+        items = reply.get("data") if isinstance(reply, dict) else None
+        entries = []
+        for item in items or []:
+            sensitive = item.get("is_sensitive") is not False
+            value = item.get("value")
+            entries.append(
+                ConfigEntry(
+                    name=item["name"],
+                    value=None if sensitive or value is None else str(value),
+                    is_default=item.get("is_default"),
+                    is_read_only=item.get("is_read_only"),
+                    is_sensitive=sensitive,
+                    source=item.get("source"),
+                )
+            )
+        return cls(data=entries)

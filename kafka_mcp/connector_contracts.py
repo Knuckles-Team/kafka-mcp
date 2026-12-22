@@ -635,6 +635,10 @@ CONTRACTS = (
                 ),
                 refusals=(
                     Refusal(
+                        code="REDACTED_VALUE",
+                        when="the config holds the redaction text instead of the real value",
+                    ),
+                    Refusal(
                         code="CONFLICT", when="a connector with the name already exists"
                     ),
                 ),
@@ -648,6 +652,12 @@ CONTRACTS = (
                 result=(
                     "name",
                     "config",
+                ),
+                refusals=(
+                    Refusal(
+                        code="REDACTED_VALUE",
+                        when="the config holds the redaction text instead of the real value",
+                    ),
                 ),
             ),
             ToolStep(
@@ -1051,3 +1061,10 @@ ROLES = (
         ),
     ),
 )
+
+#: The effect of each tool whose name or code does not show it.
+EFFECTS = {
+    "kafka_cdc_topic_map": "read",
+    "kafka_ingest_catalog": "write",
+    "kafka_ingest_cdc_topology": "write",
+}

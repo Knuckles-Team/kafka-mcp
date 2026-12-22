@@ -19,7 +19,13 @@ first cluster returned by ``list_clusters`` unless ``KAFKA_CLUSTER_ID`` is set.
 import os
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from kafka_mcp.api.api_client_base import ApiClientBase
+from kafka_mcp.models import ConfigEntries
+
+#: The attribute from which the SDK reads the HTTP verb of a method.
+_HTTP_METHOD = "__http_method__"
 
 V2_JSON = "application/vnd.kafka.json.v2+json"
 V2_ACCEPT = "application/vnd.kafka.v2+json"
@@ -53,6 +59,9 @@ class KafkaApi(ApiClientBase):
     def _cid(self, cluster_id: str | None) -> str:
         return cluster_id or self.cluster_id()
 
+    # The first call may read the list of clusters.
+    setattr(cluster_id, _HTTP_METHOD, "GET")
+
     # ------------------------------------------------------------------ #
     # Clusters
     # ------------------------------------------------------------------ #
@@ -85,6 +94,7 @@ class KafkaApi(ApiClientBase):
             accept="application/json",
         )
 
+    @destructive_operation
     def create_topic(
         self,
         topic: str,
@@ -109,6 +119,7 @@ class KafkaApi(ApiClientBase):
             accept="application/json",
         )
 
+    @destructive_operation
     def delete_topic(self, topic: str, cluster_id: str | None = None) -> Any:
         """Delete a topic."""
         return self.request(
@@ -116,14 +127,18 @@ class KafkaApi(ApiClientBase):
             f"v3/clusters/{self._cid(cluster_id)}/topics/{topic}",
         )
 
-    def list_topic_configs(self, topic: str, cluster_id: str | None = None) -> Any:
+    def list_topic_configs(
+        self, topic: str, cluster_id: str | None = None
+    ) -> ConfigEntries:
         """List configuration entries for a topic."""
-        return self.request(
+        reply = self.request(
             "GET",
             f"v3/clusters/{self._cid(cluster_id)}/topics/{topic}/configs",
             accept="application/json",
         )
+        return ConfigEntries.from_reply(reply)
 
+    @destructive_operation
     def update_topic_config(
         self,
         topic: str,
@@ -139,6 +154,7 @@ class KafkaApi(ApiClientBase):
             content_type="application/json",
         )
 
+    @destructive_operation
     def update_topic_configs(
         self,
         topic: str,
@@ -179,6 +195,7 @@ class KafkaApi(ApiClientBase):
     # ------------------------------------------------------------------ #
     # Records (v3 produce)
     # ------------------------------------------------------------------ #
+    @destructive_operation
     def produce_record(
         self,
         topic: str,
@@ -215,6 +232,7 @@ class KafkaApi(ApiClientBase):
     # ------------------------------------------------------------------ #
     # Records (v2 consumer helpers)
     # ------------------------------------------------------------------ #
+    @destructive_operation
     def create_consumer(
         self,
         group: str,
@@ -237,6 +255,7 @@ class KafkaApi(ApiClientBase):
             accept=V2_ACCEPT,
         )
 
+    @destructive_operation
     def subscribe_consumer(self, group: str, instance: str, topics: list[str]) -> Any:
         """Subscribe a v2 consumer instance to a list of topics."""
         return self.request(
@@ -266,6 +285,7 @@ class KafkaApi(ApiClientBase):
             accept=accept,
         )
 
+    @destructive_operation
     def commit_offsets(self, group: str, instance: str) -> Any:
         """Commit current offsets for a v2 consumer instance."""
         return self.request(
@@ -274,6 +294,7 @@ class KafkaApi(ApiClientBase):
             content_type=V2_JSON,
         )
 
+    @destructive_operation
     def delete_consumer(self, group: str, instance: str) -> Any:
         """Delete a v2 consumer instance."""
         return self.request(
@@ -344,13 +365,16 @@ class KafkaApi(ApiClientBase):
             accept="application/json",
         )
 
-    def list_broker_configs(self, broker_id: int, cluster_id: str | None = None) -> Any:
+    def list_broker_configs(
+        self, broker_id: int, cluster_id: str | None = None
+    ) -> ConfigEntries:
         """List configuration entries for a broker."""
-        return self.request(
+        reply = self.request(
             "GET",
             f"v3/clusters/{self._cid(cluster_id)}/brokers/{broker_id}/configs",
             accept="application/json",
         )
+        return ConfigEntries.from_reply(reply)
 
     # ------------------------------------------------------------------ #
     # ACLs
@@ -386,6 +410,7 @@ class KafkaApi(ApiClientBase):
             accept="application/json",
         )
 
+    @destructive_operation
     def create_acl(
         self,
         resource_type: str,
@@ -414,6 +439,7 @@ class KafkaApi(ApiClientBase):
             content_type="application/json",
         )
 
+    @destructive_operation
     def delete_acls(
         self,
         resource_type: str | None = None,
