@@ -58,10 +58,7 @@ CONTRACTS = (
                     "broker_id",
                     "cluster_id",
                 ),
-                result=(
-                    "name",
-                    "value",
-                ),
+                result=("settings",),
                 refusals=(
                     Refusal(
                         code="NOT_FOUND",
@@ -156,10 +153,7 @@ CONTRACTS = (
                     "topic",
                     "cluster_id",
                 ),
-                result=(
-                    "name",
-                    "value",
-                ),
+                result=("settings",),
             ),
             ToolStep(
                 tool="kafka_list_partitions",
@@ -207,10 +201,7 @@ CONTRACTS = (
                     "topic",
                     "cluster_id",
                 ),
-                result=(
-                    "name",
-                    "value",
-                ),
+                result=("settings",),
             ),
             ToolStep(
                 tool="kafka_update_topic_configs",

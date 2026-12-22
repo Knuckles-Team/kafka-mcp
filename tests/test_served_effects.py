@@ -107,10 +107,12 @@ def test_a_config_read_keeps_no_sensitive_value() -> None:
     api = Api("http://proxy.test")
     api.request = lambda *_args, **_options: reply
     for entries in (
-        api.list_topic_configs("orders", cluster_id="c"),
-        api.list_broker_configs(1, cluster_id="c"),
+        api._list_topic_configs("orders", cluster_id="c"),
+        api._list_broker_configs(1, cluster_id="c"),
     ):
-        assert [entry.value for entry in entries.data] == ["60000", None, None]
+        values = {name: entry.value for name, entry in entries.settings.items()}
+        assert values == {"retention.ms": "60000", "marked": None, "unmarked": None}
+        assert entries.withheld == ["marked", "unmarked"]
         assert hidden not in entries.model_dump_json()
 
 

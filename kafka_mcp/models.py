@@ -36,7 +36,6 @@ class ProduceRecord(BaseModel):
 class ConfigEntry(BaseModel):
     """One configuration entry of a topic or a broker."""
 
-    name: str = Field(description="Name of the setting.")
     value: str | None = Field(
         default=None,
         description="Value of the setting; empty when Kafka marks it as sensitive.",
@@ -50,24 +49,25 @@ class ConfigEntry(BaseModel):
 class ConfigEntries(BaseModel):
     """The configuration entries of a topic or a broker."""
 
-    data: list[ConfigEntry] = Field(description="The entries.")
+    settings: dict[str, ConfigEntry] = Field(description="The entries by name.")
+    withheld: list[str] = Field(
+        description="Names of the settings whose value is not returned."
+    )
 
     @classmethod
     def from_reply(cls, reply: Any) -> "ConfigEntries":
         """Take the fixed fields; a value is kept only when it is not sensitive."""
         items = reply.get("data") if isinstance(reply, dict) else None
-        entries = []
+        settings = {}
         for item in items or []:
             sensitive = item.get("is_sensitive") is not False
             value = item.get("value")
-            entries.append(
-                ConfigEntry(
-                    name=item["name"],
-                    value=None if sensitive or value is None else str(value),
-                    is_default=item.get("is_default"),
-                    is_read_only=item.get("is_read_only"),
-                    is_sensitive=sensitive,
-                    source=item.get("source"),
-                )
+            settings[item["name"]] = ConfigEntry(
+                value=None if sensitive or value is None else str(value),
+                is_default=item.get("is_default"),
+                is_read_only=item.get("is_read_only"),
+                is_sensitive=sensitive,
+                source=item.get("source"),
             )
-        return cls(data=entries)
+        withheld = sorted(n for n, entry in settings.items() if entry.is_sensitive)
+        return cls(settings=settings, withheld=withheld)

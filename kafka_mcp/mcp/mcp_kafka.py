@@ -13,7 +13,7 @@ from pydantic import Field
 from scion_sdk.mcp.destructive import destructive_operation
 
 from kafka_mcp.auth import get_client, get_native_client
-from kafka_mcp.mcp.effects import CHANGES, OWN_STATE, READ
+from kafka_mcp.mcp.effects import CHANGES, OPERATION_TAGS, OWN_STATE, READ
 from kafka_mcp.models import ConfigEntries
 
 
@@ -81,7 +81,7 @@ def register_kafka_tools(mcp: FastMCP) -> None:
         """List consumer groups straight from the brokers (native client)."""
         return get_native_client().list_consumer_groups(timeout=timeout)
 
-    @mcp.tool(tags={"topics"}, annotations=READ)
+    @mcp.tool(tags=OPERATION_TAGS, annotations=READ)
     async def kafka_list_topic_configs(
         topic: str = Field(description="Topic name."),
         cluster_id: str | None = Field(
@@ -89,9 +89,9 @@ def register_kafka_tools(mcp: FastMCP) -> None:
         ),
     ) -> ConfigEntries:
         """List configuration entries for a topic."""
-        return get_client().list_topic_configs(topic, cluster_id)
+        return get_client()._list_topic_configs(topic, cluster_id)
 
-    @mcp.tool(tags={"brokers"}, annotations=READ)
+    @mcp.tool(tags=OPERATION_TAGS, annotations=READ)
     async def kafka_list_broker_configs(
         broker_id: int = Field(description="Broker id."),
         cluster_id: str | None = Field(
@@ -99,7 +99,7 @@ def register_kafka_tools(mcp: FastMCP) -> None:
         ),
     ) -> ConfigEntries:
         """List configuration entries for a broker."""
-        return get_client().list_broker_configs(broker_id, cluster_id)
+        return get_client()._list_broker_configs(broker_id, cluster_id)
 
     @mcp.tool(tags={"kg"}, annotations=OWN_STATE)
     async def kafka_ingest_catalog(
